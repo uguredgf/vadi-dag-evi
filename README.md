@@ -1,6 +1,6 @@
 # Vadi Dağ Evi
 
-[**Canlı demoyu aç ↗**](https://uguredgf.github.io/vadi-dag-evi/)
+[**Canlı demoyu aç ↗**](https://vadi-dag-evi.vercel.app/)
 
 AWS Fırat Front-End Hackathon için hazırlanan statik konaklama konsepti. Açılışta kaydırmaya başlayarak dağ evinden gece sahnesine uzanan rotayı takip edebilirsin. Rezervasyon formu, örnek verilerle tarayıcıda çalışan bir demodur.
 
@@ -28,7 +28,7 @@ Klasörde şunu çalıştırın:
 python3 -m http.server 8000   →   http://localhost:8000
 ```
 
-Projede bir build adımı yoktur. GitHub Pages, `main` dalının kök dizinini yayınlar.
+Projede bir build adımı yoktur. Vercel, `index.html` ve `frames/` klasörünü statik olarak sunar.
 
 ## AWS'ye yayınlama (S3 + CloudFront)
 
@@ -44,7 +44,7 @@ aws s3 cp frames/poster.jpg   s3://BUCKET/frames/poster.jpg   --cache-control "p
 * CloudFront'ta S3'ü origin yapın (OAC önerilir), varsayılan kök nesnesi `index.html`.
 * Kareler değişirse dosya adlarına sürüm ekleyin ya da CloudFront'ta `/frames/*` için invalidation açın.
 * Toplam boyut: `hd` ≈ 34 MB, `sd` ≈ 21 MB. Ziyaretçi yalnızca kendi cihazına uygun seti indirir.
-  Sayfa, açılış için ~65 anahtar kare yükler; kalanı kaydırma konumuna en yakın olandan başlayarak arka planda gelir.
+  Sayfa, açılış için ilk sekiz kareyi yükler. Kalan kareleri yakın konuma öncelik vererek arka planda tamamlar.
 
 ## İçeriği değiştirme
 
@@ -52,8 +52,8 @@ aws s3 cp frames/poster.jpg   s3://BUCKET/frames/poster.jpg   --cache-control "p
 * Bir metnin hangi karede görüneceği `data-a` / `data-b` ile verilir: `sahne:oran`
   (ör. `forest:0.42` = orman sahnesinin %42'si). Sahneler: `lodge`, `forest`, `meadow`, `night`.
 * Kaydırma uzunluğu: CSS'te `--screens` (varsayılan 10 ekran boyu). Artırırsanız hareket yavaşlar.
-* Rezervasyon formu şu an yalnızca ekranda doğrulama ve onay mesajı gösterir. Gerçek gönderim için
-  API Gateway + Lambda + SES gibi bir uç nokta bağlayın (`form.addEventListener('submit', …)`).
+* Rezervasyon formu girişleri tarayıcıda doğrular ve bir önizleme gösterir. Bir kayıt veya istek oluşturmaz.
+* Patika haritası Canvas ile çizilmiş kurgusal bir şemadır. Üç rota da örnektir.
 * Yazı tipleri Google Fonts'tan gelir (Cormorant Garamond + Manrope). Yüklenemezse sistem yazı tiplerine düşer.
 
 ## Kareleri yeniden üretme
