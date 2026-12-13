@@ -1,6 +1,8 @@
 # Vadi Dağ Evi
 
-[**Canlı demoyu aç ↗**](https://vadi-dag-evi.vercel.app/)
+[**Canlı demoyu AWS Amplify’da aç ↗**](https://vadi-dag-evi.amplify.app/)
+
+[Vercel bağlantısı ↗](https://vadi-dag-evi.vercel.app/)
 
 AWS Fırat Front-End Hackathon için hazırlanan statik konaklama konsepti. Açılışta kaydırmaya başlayarak dağ evinden gece sahnesine uzanan rotayı takip edebilirsin. Rezervasyon formu, örnek verilerle tarayıcıda çalışan bir demodur.
 
