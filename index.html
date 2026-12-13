@@ -30,8 +30,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- sahne ---------- */
 #track{position:relative;height:calc(var(--screens) * 100vh);height:calc(var(--screens) * 100svh)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1a1d18 url(frames/poster.jpg) center/cover no-repeat}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden}
-.stage.has-frame #cv{visibility:visible}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scrim{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;
   background:
     linear-gradient(90deg,rgba(7,12,10,.72) 0%,rgba(7,12,10,.46) 34%,rgba(7,12,10,0) 66%),
@@ -97,8 +96,6 @@ input[aria-invalid=true]{border-color:#ff9d8a}
 .go:hover{background:var(--accent);transform:translateY(-1px)}
 #msg{min-height:1.3em;font-size:.86rem;color:var(--ink-2)}
 #msg.err{color:#ffb4a5}#msg.ok{color:#bfe3b0}
-.form-note{font-size:.76rem;color:var(--ink-2)}
-.row2 label,.row2 input,.row2 select{min-width:0}
 
 #load{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--ground);transition:opacity .9s ease,visibility .9s}
 #load.done{opacity:0;visibility:hidden}
@@ -121,7 +118,6 @@ footer ul{list-style:none;display:grid;gap:.5rem}
 footer a{text-decoration:none}footer a:hover{color:var(--accent)}
 .copy{max-width:1200px;margin:clamp(36px,6vw,70px) auto 0;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* ---------- kurgusal vadi haritası ---------- */
 .map-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:.65rem;color:var(--ink);text-underline-offset:5px;font-size:.82rem}
 .map-link:hover,.map-link:focus-visible{color:var(--accent)}
 .trail-section{--map-gold:#f0c58a;background:#152019;border-top:1px solid var(--line);padding:clamp(64px,10vw,134px) var(--pad)}
@@ -184,7 +180,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--accent)}
 /* ---------- sinematik efekt katmanı ---------- */
 #cv{z-index:0}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1}
-.stage.has-frame #gl.on{display:block}
+#gl.on{display:block}
 .vignette{z-index:2;animation:vigbreath 9s ease-in-out infinite}
 @keyframes vigbreath{0%,100%{opacity:.88}50%{opacity:1}}
 .scrim{z-index:2}
@@ -242,7 +238,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--accent)}
     <div id="bar"></div>
 
     <header>
-      <a class="brand" href="#track" id="home-link">Vadi Dağ Evi<small>Dağ evi · Konaklama</small></a>
+      <a class="brand" href="#" onclick="return false">Vadi Dağ Evi<small>Dağ evi · Konaklama</small></a>
       <div class="hr">
         <span id="tod" aria-live="off">Şafak</span>
         <a class="cta" href="#rezervasyon" id="goRes">Rezervasyon</a>
@@ -311,8 +307,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--accent)}
               <select name="kisi"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
             </label>
           </div>
-          <p class="form-note">Demo rezervasyon · Bilgiler gönderilmez.</p>
-          <button class="go" type="submit">Talebi önizle</button>
+          <button class="go" type="submit">Müsaitlik sor</button>
           <div id="msg" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -356,14 +351,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--accent)}
     </div>
     <div>
       <h4>İletişim</h4>
-      <p>Vadi Dağ Evi, kurgusal bir konaklama deneyimi.</p>
+      <ul><li>Örnek Mah. Yayla Yolu No: 7</li><li>Örnek / Türkiye</li><li><a href="tel:+900000000000">+90 000 000 00 00</a></li><li><a href="mailto:merhaba@ornek.com">merhaba@ornek.com</a></li></ul>
     </div>
     <div>
       <h4>Keşfet</h4>
-      <ul><li><a href="#rezervasyon" data-go="rezervasyon">Rezervasyon</a></li><li><a href="#patika-haritasi">Patika haritası</a></li><li><a href="#b-table" data-go="b-table">Sofra</a></li></ul>
+      <ul><li><a href="#rezervasyon" data-go="rezervasyon">Rezervasyon</a></li><li><a href="#" data-go="b-walks">Rotalar</a></li><li><a href="#patika-haritasi">Patika haritası</a></li><li><a href="#" data-go="b-table">Sofra</a></li></ul>
     </div>
   </div>
-  <div class="copy"><span>Vadi Dağ Evi</span><span>AWS Fırat Front-End Hackathon</span></div>
+  <div class="copy"><span>© 2026 Vadi Dağ Evi. Tüm hakları saklıdır.</span><span>Örnek içerik · Gerçek bilgilerle değiştirin</span></div>
 </footer>
 
 <noscript><style>#load{display:none}.beat{opacity:1;visibility:visible;position:relative}#track{height:auto}</style></noscript>
@@ -827,10 +822,7 @@ function tick(now) {
     else cur += d * (1 - Math.exp(-dt * 9));
     manage(cur);
     if (Math.abs(cur - lastDrawn) > .002 || needDraw) {
-      if (render(cur)) {
-        if (lastDrawn === -1) stage.classList.add('has-frame');
-        lastDrawn = cur; needDraw = false; FX.texDirty = true;
-      }
+      if (render(cur)) { lastDrawn = cur; needDraw = false; FX.texDirty = true; }
       updateUI(cur);
     }
     FX.frame(cur, dt, now);
@@ -850,36 +842,30 @@ function nearestMissing() {
   return best;
 }
 async function loadAll() {
-  const n = EMBED ? 4 : 6;
-  const opening = Array.from({ length: Math.min(8, N) }, (_, index) => index + 1);
+  // 1) sahneyi açmak için yeterli seyrek "anahtar" kareler + ilk 12 kare
   const key = [];
-  for (let i = 11; i < N; i += 10) key.push(i);
-  key.push(N);
-  let done = 0;
-
-  async function loadOpening(i) {
-    await fetchFrame(i);
-    if (!blobs[i]) failed.add(i);
-    const percent = Math.round(++done / opening.length * 100);
-    loadBar.style.transform = `scaleX(${percent / 100})`;
-    loadTxt.textContent = `Sahne hazırlanıyor · %${percent}`;
-  }
-  for (let i = 0; i < opening.length; i += n) {
-    await Promise.all(opening.slice(i, i + n).map(loadOpening));
-  }
-  start();
-
-  // Uzak sahneler için seyrek kareler hazırlanırken yakındaki kareleri de tamamla.
+  for (let i = 1; i <= N; i += 10) key.push(i);
+  if (key[key.length - 1] !== N) key.push(N);
+  for (let i = 1; i <= 12 && i <= N; i++) if (!key.includes(i)) key.push(i);
+  const n = EMBED ? 4 : 6;
+  let k = 0, done = 0;
   await Promise.all(Array.from({ length: n }, async () => {
-    let prioritizeKey = false;
+    while (k < key.length) {
+      const i = key[k++];
+      await fetchFrame(i);
+      if (!blobs[i]) failed.add(i);
+      done++;
+      const p = done / key.length;
+      loadBar.style.transform = `scaleX(${p})`;
+      loadTxt.textContent = `Sahne hazırlanıyor · %${Math.round(p * 100)}`;
+    }
+  }));
+  start();
+  // 2) kalan kareler: bulunulan konuma en yakın olandan başlayarak arka planda
+  await Promise.all(Array.from({ length: n }, async () => {
     for (;;) {
-      let j;
-      if (prioritizeKey) {
-        do { j = key.shift(); } while (j && (blobs[j] || pending.has(j) || failed.has(j)));
-      }
-      j ||= nearestMissing();
+      const j = nearestMissing();
       if (!j) return;
-      prioritizeKey = !prioritizeKey;
       await fetchFrame(j);
       if (!blobs[j]) failed.add(j);
       bgEl.textContent = `Kareler yükleniyor · %${Math.round(loaded / N * 100)}`;
@@ -890,10 +876,22 @@ async function loadAll() {
 }
 
 function start() {
-  cur = target = 1 + progress() * (N - 1);
-  ready = true;
-  loadEl.classList.add('done');
-  setTimeout(() => loadEl.remove(), 1200);
+  if (!blobs[1]) {
+    loadTxt.textContent = 'Kareler yüklenemedi. Siteyi bir sunucudan açın; frames/ klasörü index.html ile yan yana olmalı.';
+    return;
+  }
+  decode(1); decode(2);
+  manage(1);
+  const wait = () => {
+    if (drawable(1) || drawable(2)) {
+      ready = true; needDraw = true;
+      loadEl.classList.add('done');
+      setTimeout(() => loadEl.remove(), 1200);
+      // kullanıcı sayfanın ortasında yenilediyse oraya git
+      cur = target = 1 + progress() * (N - 1);
+    } else setTimeout(wait, 40);
+  };
+  wait();
 }
 
 /* ---------- bağlantılar ---------- */
@@ -904,18 +902,10 @@ function goBeat(id) {
   window.scrollTo({ top: trackTop + p * span, behavior: reduce ? 'auto' : 'smooth' });
 }
 $('#goRes').addEventListener('click', e => { e.preventDefault(); goBeat('rezervasyon'); });
-$('#home-link').addEventListener('click', e => {
-  e.preventDefault();
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-});
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goBeat(a.dataset.go); }));
 
 /* ---------- form (yalnızca ekranda doğrulama) ---------- */
 const form = $('#form'), msg = $('#msg');
-const arrival = form.elements.giris;
-const today = new Date();
-today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-arrival.min = today.toISOString().slice(0, 10);
 form.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(form);
@@ -923,17 +913,15 @@ form.addEventListener('submit', e => {
   form.querySelectorAll('input').forEach(i => i.removeAttribute('aria-invalid'));
   if (!String(f.get('ad')).trim()) bad.push('ad');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(f.get('mail')).trim())) bad.push('mail');
-  if (!arrival.validity.valid) bad.push('giris');
+  if (!f.get('giris')) bad.push('giris');
   bad.forEach(n => form.elements[n].setAttribute('aria-invalid', 'true'));
   if (bad.length) {
-    msg.className = 'err';
-    msg.textContent = arrival.validity.rangeUnderflow
-      ? 'Geliş tarihi bugün veya sonrasında olmalı.'
-      : 'Lütfen işaretli alanları kontrol edin.';
+    msg.className = 'err'; msg.textContent = 'Lütfen işaretli alanları kontrol edin.';
     form.elements[bad[0]].focus(); return;
   }
   msg.className = 'ok';
-  msg.textContent = `Önizleme hazır · ${f.get('kisi')} kişi · ${arrival.value.split('-').reverse().join('.')}`;
+  msg.textContent = `Teşekkürler ${String(f.get('ad')).trim().split(' ')[0]}, talebiniz alındı. En kısa sürede dönüş yapacağız.`;
+  form.reset();
 });
 
 /* ---------- patika haritası ---------- */
