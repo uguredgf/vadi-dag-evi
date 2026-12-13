@@ -1,0 +1,36 @@
+{
+ "count": 555,
+ "fps": 18,
+ "sets": {
+  "hd": {
+   "w": 1440,
+   "h": 810
+  },
+  "sd": {
+   "w": 960,
+   "h": 540
+  }
+ },
+ "scenes": [
+  {
+   "id": "lodge",
+   "start": 0,
+   "end": 136
+  },
+  {
+   "id": "forest",
+   "start": 136,
+   "end": 275
+  },
+  {
+   "id": "meadow",
+   "start": 275,
+   "end": 411
+  },
+  {
+   "id": "night",
+   "start": 411,
+   "end": 555
+  }
+ ]
+}
